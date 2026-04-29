@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simplified C Compiler – visualize every compilation phase: lexing, parsing, semantic analysis, TAC, optimization and assembly code generation." />
+  <title>Simplified C Compiler — All Phases Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header id="top-bar">
+    <div class="logo">
+      <span class="logo-icon">⚙️</span>
+      <span class="logo-text">Simplified <span class="accent">C</span> Compiler</span>
+    </div>
+    <nav class="phase-tabs" id="phase-tabs" aria-label="Compiler phases">
+      <button class="tab-btn active" data-tab="tokens"    id="tab-tokens">Tokens</button>
+      <button class="tab-btn"        data-tab="ast"       id="tab-ast">AST</button>
+      <button class="tab-btn"        data-tab="semantic"  id="tab-semantic">Semantic</button>
+      <button class="tab-btn"        data-tab="tac"       id="tab-tac">TAC</button>
+      <button class="tab-btn"        data-tab="optimizer" id="tab-optimizer">Optimizer</button>
+      <button class="tab-btn"        data-tab="assembly"  id="tab-assembly">Assembly</button>
+    </nav>
+    <div class="header-actions">
+      <button class="run-btn" id="run-btn" title="Compile (Ctrl+Enter)">
+        <span class="run-icon">▶</span> Compile
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main id="main-layout">
+
+    <!-- LEFT: Code Editor Panel -->
+    <section id="editor-panel" aria-label="Source code editor">
+      <div class="panel-header">
+        <span class="panel-title">Source Code</span>
+        <div class="editor-actions">
+          <button class="icon-btn" id="load-demo-btn" title="Load demo program">📂 Demo</button>
+          <button class="icon-btn" id="clear-btn"     title="Clear editor">🗑 Clear</button>
+        </div>
+      </div>
+      <div class="editor-wrap">
+        <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+        <textarea id="source-editor"
+                  spellcheck="false"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  placeholder="// Type or paste your C code here…"
+                  aria-label="C source code input"></textarea>
+      </div>
+      <div id="editor-status" class="editor-status">Ready</div>
+    </section>
+
+    <!-- RIGHT: Output Panel -->
+    <section id="output-panel" aria-label="Compiler output">
+      <div class="panel-header">
+        <span class="panel-title" id="output-title">Tokens</span>
+        <div class="output-meta" id="output-meta"></div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div id="loading-overlay" class="hidden" aria-live="polite" aria-label="Compiling">
+        <div class="spinner"></div>
+        <p>Compiling…</p>
+      </div>
+
+      <!-- Error banner -->
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <!-- Tab content areas -->
+      <div id="tab-content-tokens"    class="tab-content active" role="tabpanel" aria-labelledby="tab-tokens"></div>
+      <div id="tab-content-ast"       class="tab-content"        role="tabpanel" aria-labelledby="tab-ast"></div>
+      <div id="tab-content-semantic"  class="tab-content"        role="tabpanel" aria-labelledby="tab-semantic"></div>
+      <div id="tab-content-tac"       class="tab-content"        role="tabpanel" aria-labelledby="tab-tac"></div>
+      <div id="tab-content-optimizer" class="tab-content"        role="tabpanel" aria-labelledby="tab-optimizer"></div>
+      <div id="tab-content-assembly"  class="tab-content"        role="tabpanel" aria-labelledby="tab-assembly"></div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <span>Simplified C Compiler — Compiler Design Project</span>
+    <span id="compile-time-display"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
